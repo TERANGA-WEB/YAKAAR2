@@ -1,0 +1,1782 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>YÂKÂR FOUNDATION</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&family=Playfair+Display:wght@400;500;600&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --primary: #27ae60;
+            --secondary: #f1c40f;
+            --accent: #e74c3c;
+            --dark: #2c3e50;
+            --light: #ecf0f1;
+            --shadow: 0 8px 20px rgba(39, 174, 96, 0.15);
+            --gradient: linear-gradient(135deg, #27ae60 0%, #f1c40f 100%);
+            --success: #2ecc71;
+            --warning: #f39c12;
+            --danger: #e74c3c;
+        }
+        
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Poppins', sans-serif;
+        }
+        
+        body {
+            background-color: var(--light);
+            color: var(--dark);
+            line-height: 1.6;
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 20px;
+            background-image: url("data:image/svg+xml,%3Csvg width='60' height='60' viewBox='0 0 60 60' xmlns='http://www.w3.org/2000/svg'%3E%3Cg fill='none' fill-rule='evenodd'%3E%3Cg fill='%2327ae60' fill-opacity='0.05'%3E%3Cpath d='M36 34v-4h-2v4h-4v2h4v4h2v-4h4v-2h-4zm0-30V0h-2v4h-4v2h4v4h2V6h4V4h-4zM6 34v-4H4v4H0v2h4v4h2v-4h4v-2H6zM6 4V0H4v4H0v2h4v4h2V6h4V4H6z'/%3E%3C/g%3E%3C/g%3E%3C/svg%3E");
+        }
+        
+        .container {
+            max-width: 900px;
+            width: 100%;
+            margin: 0 auto;
+        }
+        
+        .card {
+            background: white;
+            border-radius: 20px;
+            box-shadow: var(--shadow);
+            overflow: hidden;
+            position: relative;
+            border: 2px solid var(--primary);
+        }
+        
+        .card-header {
+            background: var(--gradient);
+            color: white;
+            padding: 40px 30px;
+            text-align: center;
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .card-header::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: url("data:image/svg+xml,%3Csvg width='100' height='100' viewBox='0 0 100 100' xmlns='http://www.w3.org/2000/svg'%3E%3Cpath d='M11 18c3.866 0 7-3.134 7-7s-3.134-7-7-7-7 3.134-7 7 3.134 7 7 7zm48 25c3.866 0 7-3.134 7-7s-3.134-7-7-7-7 3.134-7 7 3.134 7 7 7zm-43-7c1.657 0 3-1.343 3-3s-1.343-3-3-3-3 1.343-3 3 1.343 3 3 3zm63 31c1.657 0 3-1.343 3-3s-1.343-3-3-3-3 1.343-3 3 1.343 3 3 3zM34 90c1.657 0 3-1.343 3-3s-1.343-3-3-3-3 1.343-3 3 1.343 3 3 3zm56-76c1.657 0 3-1.343 3-3s-1.343-3-3-3-3 1.343-3 3 1.343 3 3 3zM12 86c2.21 0 4-1.79 4-4s-1.79-4-4-4-4 1.79-4 4 1.79 4 4 4zm28-65c2.21 0 4-1.79 4-4s-1.79-4-4-4-4 1.79-4 4 1.79 4 4 4zm23-11c2.76 0 5-2.24 5-5s-2.24-5-5-5-5 2.24-5 5 2.24 5 5 5zm-6 60c2.21 0 4-1.79 4-4s-1.79-4-4-4-4 1.79-4 4 1.79 4 4 4zm29 22c2.76 0 5-2.24 5-5s-2.24-5-5-5-5 2.24-5 5 2.24 5 5 5zM32 63c2.76 0 5-2.24 5-5s-2.24-5-5-5-5 2.24-5 5 2.24 5 5 5zm57-13c2.76 0 5-2.24 5-5s-2.24-5-5-5-5 2.24-5 5 2.24 5 5 5zm-9-21c1.105 0 2-.895 2-2s-.895-2-2-2-2 .895-2 2 .895 2 2 2zM60 91c1.105 0 2-.895 2-2s-.895-2-2-2-2 .895-2 2 .895 2 2 2zM35 41c1.105 0 2-.895 2-2s-.895-2-2-2-2 .895-2 2 .895 2 2 2zM12 60c1.105 0 2-.895 2-2s-.895-2-2-2-2 .895-2 2 .895 2 2 2z' fill='%23ffffff' fill-opacity='0.1' fill-rule='evenodd'/%3E%3C/svg%3E");
+            opacity: 0.3;
+        }
+        
+        .logo {
+            font-size: 42px;
+            font-weight: 700;
+            font-family: 'Playfair Display', serif;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 15px;
+            margin-bottom: 15px;
+            text-shadow: 1px 1px 3px rgba(0,0,0,0.2);
+            position: relative;
+            z-index: 2;
+        }
+        
+        .logo i {
+            font-size: 38px;
+        }
+        
+        .tagline {
+            font-size: 20px;
+            font-weight: 300;
+            margin-bottom: 10px;
+            opacity: 0.95;
+            position: relative;
+            z-index: 2;
+        }
+        
+        .mission {
+            font-size: 16px;
+            max-width: 700px;
+            margin: 0 auto;
+            line-height: 1.7;
+            opacity: 0.95;
+            position: relative;
+            z-index: 2;
+            font-style: italic;
+        }
+        
+        .card-body {
+            padding: 40px;
+        }
+        
+        .welcome-section {
+            text-align: center;
+            margin-bottom: 40px;
+        }
+        
+        .welcome-title {
+            font-size: 32px;
+            color: var(--primary);
+            margin-bottom: 15px;
+            font-family: 'Playfair Display', serif;
+            font-weight: 600;
+        }
+        
+        .welcome-subtitle {
+            font-size: 18px;
+            color: var(--dark);
+            margin-bottom: 30px;
+            max-width: 700px;
+            margin-left: auto;
+            margin-right: auto;
+        }
+        
+        .passion-statement {
+            background: #f8f9fa;
+            padding: 25px;
+            border-radius: 15px;
+            margin-bottom: 30px;
+            border-left: 4px solid var(--secondary);
+            text-align: center;
+        }
+        
+        .passion-statement i {
+            font-size: 28px;
+            color: var(--accent);
+            margin-bottom: 15px;
+            display: block;
+        }
+        
+        .passion-text {
+            font-size: 18px;
+            font-weight: 500;
+            color: var(--dark);
+            font-style: italic;
+        }
+        
+        .form-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 20px;
+        }
+        
+        .form-group {
+            margin-bottom: 25px;
+            padding: 20px;
+            border-radius: 15px;
+            background-color: #f9f9f9;
+            border-left: 4px solid var(--secondary);
+            transition: all 0.3s ease;
+            box-shadow: 0 2px 5px rgba(0,0,0,0.05);
+        }
+        
+        .form-group:hover {
+            background-color: #f1f8e9;
+            transform: translateY(-2px);
+            box-shadow: 0 5px 15px rgba(0,0,0,0.08);
+        }
+        
+        .form-group.full-width {
+            grid-column: 1 / -1;
+        }
+        
+        label {
+            display: block;
+            margin-bottom: 12px;
+            font-weight: 600;
+            color: var(--dark);
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+        
+        label i {
+            color: var(--primary);
+            font-size: 18px;
+        }
+        
+        .required::after {
+            content: '*';
+            color: var(--accent);
+            margin-left: 4px;
+            font-weight: bold;
+        }
+        
+        select, input[type="text"], input[type="email"], textarea {
+            width: 100%;
+            padding: 14px 18px;
+            border: 2px solid #ddd;
+            border-radius: 12px;
+            font-size: 16px;
+            background: white;
+            transition: all 0.3s ease;
+        }
+        
+        select:focus, input[type="text"]:focus, input[type="email"]:focus, textarea:focus {
+            outline: none;
+            border-color: var(--primary);
+            box-shadow: 0 0 0 3px rgba(39, 174, 96, 0.2);
+        }
+        
+        textarea {
+            min-height: 100px;
+            resize: vertical;
+        }
+        
+        .btn-group {
+            display: flex;
+            justify-content: center;
+            margin-top: 30px;
+        }
+        
+        .btn {
+            padding: 16px 40px;
+            border: none;
+            border-radius: 12px;
+            font-size: 18px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.1);
+        }
+        
+        .btn-start {
+            background: var(--gradient);
+            color: white;
+        }
+        
+        .btn-start:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 8px 20px rgba(39, 174, 96, 0.3);
+        }
+        
+        .btn-next, .btn-submit {
+            background: var(--gradient);
+            color: white;
+        }
+        
+        .btn-next:hover, .btn-submit:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 8px 20px rgba(39, 174, 96, 0.3);
+        }
+        
+        .btn-prev {
+            background: #f0f0f0;
+            color: var(--dark);
+            border: 2px solid #ddd;
+        }
+        
+        .btn-prev:hover {
+            background: #e0e0e0;
+            transform: translateY(-3px);
+            box-shadow: 0 6px 15px rgba(0,0,0,0.1);
+        }
+        
+        .confidentiality-notice {
+            text-align: center;
+            margin-top: 30px;
+            padding: 15px;
+            background: #e8f5e9;
+            border-radius: 12px;
+            border-left: 4px solid var(--accent);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 10px;
+            font-size: 14px;
+            color: #2c3e50;
+        }
+        
+        .confidentiality-notice i {
+            color: var(--accent);
+            font-size: 20px;
+        }
+        
+        .features {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 20px;
+            margin-top: 40px;
+        }
+        
+        .feature {
+            text-align: center;
+            padding: 20px;
+            border-radius: 15px;
+            background: #f8f9fa;
+            transition: all 0.3s ease;
+        }
+        
+        .feature:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 20px rgba(0,0,0,0.1);
+        }
+        
+        .feature i {
+            font-size: 36px;
+            color: var(--primary);
+            margin-bottom: 15px;
+        }
+        
+        .feature h3 {
+            font-size: 18px;
+            color: var(--dark);
+            margin-bottom: 10px;
+        }
+        
+        .feature p {
+            font-size: 14px;
+            color: #7f8c8d;
+        }
+        
+        /* Styles pour la page de formulaire */
+        .form-section {
+            display: none;
+        }
+        
+        .progress-bar {
+            display: flex;
+            justify-content: space-between;
+            margin-bottom: 40px;
+            position: relative;
+            max-width: 600px;
+            margin-left: auto;
+            margin-right: auto;
+        }
+        
+        .progress-bar::before {
+            content: '';
+            position: absolute;
+            top: 20px;
+            left: 0;
+            right: 0;
+            height: 4px;
+            background-color: #bdc3c7;
+            z-index: 1;
+            border-radius: 10px;
+        }
+        
+        .progress-bar::after {
+            content: '';
+            position: absolute;
+            top: 20px;
+            left: 0;
+            width: var(--progress-width, 33.33%);
+            height: 4px;
+            background: var(--gradient);
+            z-index: 2;
+            border-radius: 10px;
+            transition: width 0.5s ease;
+        }
+        
+        .progress-step {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            z-index: 3;
+        }
+        
+        .step-number {
+            width: 44px;
+            height: 44px;
+            border-radius: 50%;
+            background-color: white;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            margin-bottom: 10px;
+            font-weight: bold;
+            color: var(--dark);
+            border: 3px solid #bdc3c7;
+            box-shadow: 0 4px 10px rgba(0,0,0,0.05);
+            transition: all 0.3s ease;
+        }
+        
+        .step-number.active {
+            background: var(--gradient);
+            color: white;
+            border-color: var(--primary);
+            transform: scale(1.1);
+        }
+        
+        .step-number.completed {
+            background: var(--secondary);
+            color: var(--dark);
+            border-color: var(--secondary);
+        }
+        
+        .step-label {
+            font-size: 13px;
+            text-align: center;
+            font-weight: 500;
+            color: var(--dark);
+        }
+        
+        .form-page {
+            display: none;
+        }
+        
+        .form-page.active {
+            display: block;
+            animation: fadeIn 0.5s ease forwards;
+        }
+        
+        h2 {
+            color: var(--primary);
+            margin-bottom: 30px;
+            padding-bottom: 15px;
+            border-bottom: 2px solid #e0e0e0;
+            font-family: 'Playfair Display', serif;
+            font-weight: 600;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+        
+        h2 i {
+            font-size: 28px;
+            color: var(--accent);
+        }
+        
+        .radio-group, .checkbox-group {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 15px;
+        }
+        
+        .radio-option, .checkbox-option {
+            display: flex;
+            align-items: center;
+            flex: 1;
+            min-width: 120px;
+        }
+        
+        .radio-option input, .checkbox-option input {
+            display: none;
+        }
+        
+        .radio-option label, .checkbox-option label {
+            display: flex;
+            align-items: center;
+            padding: 12px 20px;
+            background: white;
+            border: 2px solid #ddd;
+            border-radius: 12px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            width: 100%;
+            margin: 0;
+            font-weight: 500;
+        }
+        
+        .radio-option label i, .checkbox-option label i {
+            margin-right: 8px;
+            font-size: 16px;
+            color: var(--primary);
+        }
+        
+        .radio-option input:checked + label, 
+        .checkbox-option input:checked + label {
+            background: var(--primary);
+            color: white;
+            border-color: var(--primary);
+        }
+        
+        .radio-option input:checked + label i, 
+        .checkbox-option input:checked + label i {
+            color: white;
+        }
+        
+        .checkbox-group {
+            flex-direction: column;
+            gap: 10px;
+        }
+        
+        .budget-group {
+            display: none;
+        }
+        
+        .stress-indicator {
+            display: flex;
+            justify-content: space-between;
+            margin-top: 10px;
+            padding: 0 10px;
+        }
+        
+        .stress-level {
+            text-align: center;
+            font-size: 12px;
+            color: #7f8c8d;
+        }
+        
+        .stress-level.active {
+            color: var(--primary);
+            font-weight: 600;
+        }
+        
+        .budget-amount {
+            font-weight: 600;
+            color: var(--primary);
+        }
+        
+        .thank-you-message {
+            display: none;
+            text-align: center;
+            padding: 40px;
+        }
+        
+        .thank-you-message i {
+            font-size: 60px;
+            color: var(--success);
+            margin-bottom: 20px;
+        }
+        
+        .thank-you-message h2 {
+            color: var(--primary);
+            border: none;
+            justify-content: center;
+        }
+
+        .loading {
+            display: none;
+            text-align: center;
+            margin: 20px 0;
+            padding: 30px;
+        }
+        
+        .loading-spinner {
+            border: 4px solid #f3f3f3;
+            border-top: 4px solid var(--primary);
+            border-radius: 50%;
+            width: 40px;
+            height: 40px;
+            animation: spin 2s linear infinite;
+            margin: 0 auto 15px;
+        }
+        
+        @keyframes spin {
+            0% { transform: rotate(0deg); }
+            100% { transform: rotate(360deg); }
+        }
+        
+        .result-message {
+            text-align: center;
+            padding: 15px;
+            margin: 20px 0;
+            border-radius: 10px;
+            font-weight: 500;
+        }
+        
+        .success {
+            background-color: #d4edda;
+            color: #155724;
+            border: 1px solid #c3e6cb;
+        }
+        
+        .error {
+            background-color: #f8d7da;
+            color: #721c24;
+            border: 1px solid #f5c6cb;
+        }
+        
+        /* Styles pour mobile - CORRIGÉS */
+        @media (max-width: 768px) {
+            body {
+                padding: 10px;
+                display: block;
+                align-items: flex-start;
+            }
+            
+            .container {
+                width: 100%;
+                max-width: 100%;
+            }
+            
+            .card {
+                border-radius: 15px;
+            }
+            
+            .card-header {
+                padding: 25px 20px;
+            }
+            
+            .card-body {
+                padding: 25px 15px;
+            }
+            
+            .logo {
+                font-size: 28px;
+                flex-direction: column;
+                gap: 10px;
+            }
+            
+            .logo i {
+                font-size: 28px;
+            }
+            
+            .tagline {
+                font-size: 16px;
+            }
+            
+            .mission {
+                font-size: 14px;
+            }
+            
+            .welcome-title {
+                font-size: 24px;
+            }
+            
+            .form-grid {
+                grid-template-columns: 1fr;
+                gap: 15px;
+            }
+            
+            .form-group {
+                padding: 15px;
+                margin-bottom: 20px;
+            }
+            
+            .features {
+                grid-template-columns: 1fr;
+                gap: 15px;
+            }
+            
+            .btn {
+                width: 100%;
+                justify-content: center;
+                padding: 14px 20px;
+                font-size: 16px;
+            }
+            
+            .radio-group, .checkbox-group {
+                flex-direction: column;
+                gap: 10px;
+            }
+            
+            .radio-option, .checkbox-option {
+                min-width: 100%;
+            }
+            
+            .btn-group {
+                flex-direction: column;
+                gap: 15px;
+            }
+            
+            .progress-bar {
+                margin-bottom: 30px;
+            }
+            
+            .step-number {
+                width: 36px;
+                height: 36px;
+                font-size: 14px;
+            }
+            
+            .step-label {
+                font-size: 11px;
+            }
+            
+            h2 {
+                font-size: 20px;
+                margin-bottom: 20px;
+            }
+            
+            /* CORRECTION IMPORTANTE: S'assurer que les pages non actives sont cachées */
+            .form-page {
+                display: none !important;
+            }
+            
+            .form-page.active {
+                display: block !important;
+            }
+            
+            .form-nav-buttons {
+                flex-direction: column;
+                gap: 10px;
+            }
+            
+            .confidentiality-notice {
+                padding: 12px;
+                font-size: 13px;
+                flex-direction: column;
+                text-align: center;
+            }
+        }
+        
+        /* Animation pour l'apparition des éléments */
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+        
+        .form-group {
+            animation: fadeIn 0.5s ease forwards;
+        }
+        
+        .form-group:nth-child(1) { animation-delay: 0.1s; }
+        .form-group:nth-child(2) { animation-delay: 0.2s; }
+        .form-group:nth-child(3) { animation-delay: 0.3s; }
+        
+        .feature {
+            animation: fadeIn 0.5s ease forwards;
+        }
+        
+        .feature:nth-child(1) { animation-delay: 0.4s; }
+        .feature:nth-child(2) { animation-delay: 0.5s; }
+        .feature:nth-child(3) { animation-delay: 0.6s; }
+        
+        /* Animation pour les indicateurs de stress */
+        .stress-indicator {
+            opacity: 0;
+            animation: fadeIn 0.5s ease 0.9s forwards;
+        }
+        
+        /* Animation pour le changement de page */
+        @keyframes slideIn {
+            from { opacity: 0; transform: translateX(20px); }
+            to { opacity: 1; transform: translateX(0); }
+        }
+        
+        .form-page.active {
+            animation: slideIn 0.5s ease forwards;
+        }
+        
+        /* Styles pour les éléments spéciaux */
+        .accent-text {
+            color: var(--accent);
+            font-weight: 600;
+        }
+        
+        .leaf-decoration {
+            position: absolute;
+            font-size: 24px;
+            color: var(--primary);
+            opacity: 0.3;
+        }
+        
+        .leaf-1 {
+            top: 20px;
+            left: 20px;
+            transform: rotate(45deg);
+        }
+        
+        .leaf-2 {
+            bottom: 20px;
+            right: 20px;
+            transform: rotate(-45deg);
+        }
+        
+        /* Navigation entre sections */
+        .home-section {
+            display: block;
+        }
+        
+        .form-nav-buttons {
+            display: flex;
+            justify-content: space-between;
+            margin-top: 30px;
+        }
+        
+        /* Web3Forms styles */
+        .web3-form {
+            display: none;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="card">
+            <div class="leaf-decoration leaf-1">
+                <i class="fas fa-leaf"></i>
+            </div>
+            <div class="leaf-decoration leaf-2">
+                <i class="fas fa-leaf"></i>
+            </div>
+            
+            <!-- Page d'accueil -->
+            <div class="home-section" id="home-section">
+                <div class="card-header">
+                    <div class="logo">
+                        <i class="fas fa-seedling"></i>
+                        YÂKÂR FOUNDATION
+                        <i class="fas fa-seedling"></i>
+                    </div>
+                    <p class="mission">
+                        "Nous croyons passionnément que chaque femme mérite un espace où elle peut s'épanouir, 
+                        partager ses défis et célébrer ses victoires."
+                    </p>
+                </div>
+                
+                <div class="card-body">
+                    <div class="welcome-section">
+                        <h1 class="welcome-title">Votre Voyage vers l'Équilibre Commence Ici</h1>
+                    </div>
+                    
+                    <form id="welcome-form">
+                        <div class="form-grid">
+                            <div class="form-group">
+                                <label for="firstname" class="required">
+                                    <i class="fas fa-user"></i> Votre prénom
+                                </label>
+                                <input type="text" id="firstname" name="firstname" required placeholder="Ex: Marie">
+                            </div>
+                            
+                            <div class="form-group">
+                                <label for="lastname" class="required">
+                                    <i class="fas fa-user-tag"></i> Votre nom
+                                </label>
+                                <input type="text" id="lastname" name="lastname" required placeholder="Ex: Dupont">
+                            </div>
+                            
+                            <div class="form-group full-width">
+                                <label for="email" class="required">
+                                    <i class="fas fa-envelope"></i> Votre adresse email
+                                </label>
+                                <input type="email" id="email" name="email" required placeholder="Ex: marie.dupont@exemple.com">
+                            </div>
+                        </div>
+                        
+                        <div class="confidentiality-notice">
+                            <i class="fas fa-lock"></i>
+                            <span>Vos informations sont en sécurité avec nous. Nous respectons votre vie privée.</span>
+                        </div>
+                        
+                        <div class="btn-group">
+                            <button type="button" class="btn btn-start" onclick="startQuestionnaire()">
+                                <span>Commencer le questionnaire</span>
+                                <i class="fas fa-arrow-right"></i>
+                            </button>
+                        </div>
+                    </form>
+                    
+                    <div class="features">
+                        <div class="feature">
+                            <i class="fas fa-hands-helping"></i>
+                            <h3>Accompagnement Personnalisé</h3>
+                            <p>Des programmes adaptés à vos besoins spécifiques et à votre rythme</p>
+                        </div>
+                        
+                        <div class="feature">
+                            <i class="fas fa-users"></i>
+                            <h3>Communauté Bienveillante</h3>
+                            <p>Rejoignez un réseau de femmes qui se soutiennent mutuellement</p>
+                        </div>
+                        
+                        <div class="feature">
+                            <i class="fas fa-shield-alt"></i>
+                            <h3>Espace Sécurisé</h3>
+                            <p>Partagez en toute confidentialité dans un environnement de confiance</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- Page de formulaire (cachée initialement) -->
+            <div class="form-section" id="form-section">
+                <div class="card-header">
+                    <div class="logo">
+                        <i class="fas fa-seedling"></i>
+                        YÂKÂR FOUNDATION
+                        <i class="fas fa-seedling"></i>
+                    </div>
+                    <p class="intro">
+                        À travers ce questionnaire, YAKAR FOUNDATION souhaite recueillir la voix et les besoins réels des femmes 
+                        afin de mieux cerner les défis émotionnels auxquels elles sont confrontées au quotidien.
+                    </p>
+                </div>
+                
+                <div class="card-body">
+                    <div class="progress-bar">
+                        <div class="progress-step">
+                            <div class="step-number active" id="step1">1</div>
+                            <div class="step-label">Informations<br>personnelles</div>
+                        </div>
+                        <div class="progress-step">
+                            <div class="step-number" id="step2">2</div>
+                            <div class="step-label">Besoins &<br>préférences</div>
+                        </div>
+                        <div class="progress-step">
+                            <div class="step-number" id="step3">3</div>
+                            <div class="step-label">Logistique &<br>suggestions</div>
+                        </div>
+                    </div>
+                    
+                    <!-- PAGE 1 - Informations personnelles -->
+                    <div class="form-page active" id="page1">
+                        <h2><i class="fas fa-user-circle"></i> Votre profil</h2>
+                        
+                        <form id="form-page1">
+                            <div class="form-grid">
+                                <div class="form-group">
+                                    <label for="age" class="required">
+                                        <i class="fas fa-birthday-cake"></i> Quel est votre âge ?
+                                    </label>
+                                    <select id="age" name="age" required>
+                                        <option value="" disabled selected>Sélectionnez votre âge</option>
+                                        <option value="15-25">15-25 ans</option>
+                                        <option value="26-40">26-40 ans</option>
+                                        <option value="41-55">41-55 ans</option>
+                                    </select>
+                                </div>
+                                
+                                <div class="form-group">
+                                    <label for="education">
+                                        <i class="fas fa-graduation-cap"></i> Quel est votre niveau d'instruction ?
+                                    </label>
+                                    <select id="education" name="education">
+                                        <option value="" disabled selected>Sélectionnez votre niveau</option>
+                                        <option value="primaire">Primaire</option>
+                                        <option value="secondaire">Secondaire</option>
+                                        <option value="superieur">Supérieur</option>
+                                        <option value="autre">Autre</option>
+                                    </select>
+                                </div>
+                                
+                                <div class="form-group full-width">
+                                    <label for="marital-status" class="required">
+                                        <i class="fas fa-heart"></i> Quelle est votre situation matrimoniale ?
+                                    </label>
+                                    <div class="radio-group">
+                                        <div class="radio-option">
+                                            <input type="radio" id="celibataire" name="marital-status" value="Célibataire" required>
+                                            <label for="celibataire"><i class="fas fa-user"></i> Célibataire</label>
+                                        </div>
+                                        <div class="radio-option">
+                                            <input type="radio" id="mariee" name="marital-status" value="Mariée">
+                                            <label for="mariee"><i class="fas fa-ring"></i> Mariée</label>
+                                        </div>
+                                        <div class="radio-option">
+                                            <input type="radio" id="divorcee" name="marital-status" value="Divorcée">
+                                            <label for="divorcee"><i class="fas fa-heart-broken"></i> Divorcée</label>
+                                        </div>
+                                        <div class="radio-option">
+                                            <input type="radio" id="veuve" name="marital-status" value="Veuve">
+                                            <label for="veuve"><i class="fas fa-dove"></i> Veuve</label>
+                                        </div>
+                                    </div>
+                                </div>
+                                
+                                <div class="form-group">
+                                    <label for="children">
+                                        <i class="fas fa-child"></i> Avez-vous des enfants ?
+                                    </label>
+                                    <div class="radio-group">
+                                        <div class="radio-option">
+                                            <input type="radio" id="enfants-oui" name="children" value="Oui">
+                                            <label for="enfants-oui"><i class="fas fa-check-circle"></i> Oui</label>
+                                        </div>
+                                        <div class="radio-option">
+                                            <input type="radio" id="enfants-non" name="children" value="Non">
+                                            <label for="enfants-non"><i class="fas fa-times-circle"></i> Non</label>
+                                        </div>
+                                    </div>
+                                </div>
+                                
+                                <div class="form-group">
+                                    <label for="activity">
+                                        <i class="fas fa-briefcase"></i> Quelle est votre activité principale ?
+                                    </label>
+                                    <select id="activity" name="activity">
+                                        <option value="" disabled selected>Sélectionnez votre activité</option>
+                                        <option value="etudiante">Étudiante</option>
+                                        <option value="salariee">Salariée</option>
+                                        <option value="entrepreneur">Entrepreneur</option>
+                                        <option value="sans-emploi">Sans emploi</option>
+                                    </select>
+                                </div>
+                            </div>
+                            
+                            <div class="confidentiality-notice">
+                                <i class="fas fa-lock"></i>
+                                <span>Toutes vos réponses sont strictement confidentielles et anonymes</span>
+                            </div>
+                            
+                            <div class="btn-group">
+                                <button type="button" class="btn btn-next" onclick="nextPage(1)">
+                                    <span>Suivant</span>
+                                    <i class="fas fa-arrow-right"></i>
+                                </button>
+                            </div>
+                        </form>
+                    </div>
+                    
+                    <!-- PAGE 2 - Besoins et préférences -->
+                    <div class="form-page" id="page2">
+                        <h2><i class="fas fa-hands-helping"></i> Vos besoins et préférences</h2>
+                        
+                        <form id="form-page2">
+                            <div class="form-grid">
+                                <div class="form-group full-width">
+                                    <label for="emotional-distress">
+                                        <i class="fas fa-brain"></i> Avez-vous déjà traversé une période de détresse émotionnelle ?
+                                    </label>
+                                    <div class="radio-group">
+                                        <div class="radio-option">
+                                            <input type="radio" id="detresse-oui" name="emotional-distress" value="OUI">
+                                            <label for="detresse-oui"><i class="fas fa-check-circle"></i> OUI</label>
+                                        </div>
+                                        <div class="radio-option">
+                                            <input type="radio" id="detresse-non" name="emotional-distress" value="Non">
+                                            <label for="detresse-non"><i class="fas fa-times-circle"></i> Non</label>
+                                        </div>
+                                    </div>
+                                </div>
+                                
+                                <div class="form-group full-width" id="cause-group" style="display: none;">
+                                    <label for="cause">
+                                        <i class="fas fa-search"></i> Quelle était la cause principale ?
+                                    </label>
+                                    <select id="cause" name="cause">
+                                        <option value="" disabled selected>Sélectionnez la cause</option>
+                                        <option value="divorce">Divorce</option>
+                                        <option value="solitude">Solitude</option>
+                                        <option value="maternite">Maternité difficile</option>
+                                        <option value="violence">Violence</option>
+                                        <option value="autre">Autre</option>
+                                    </select>
+                                </div>
+                                
+                                <div class="form-group full-width">
+                                    <label for="stress-level">
+                                        <i class="fas fa-tachometer-alt"></i> Comment évaluez-vous votre niveau de stress actuel ?
+                                    </label>
+                                    <div class="radio-group">
+                                        <div class="radio-option">
+                                            <input type="radio" id="stress-faible" name="stress-level" value="Faible">
+                                            <label for="stress-faible"><i class="fas fa-smile"></i> Faible</label>
+                                        </div>
+                                        <div class="radio-option">
+                                            <input type="radio" id="stress-moyen" name="stress-level" value="Moyen">
+                                            <label for="stress-moyen"><i class="fas fa-meh"></i> Moyen</label>
+                                        </div>
+                                        <div class="radio-option">
+                                            <input type="radio" id="stress-eleve" name="stress-level" value="Élevé">
+                                            <label for="stress-eleve"><i class="fas fa-frown"></i> Élevé</label>
+                                        </div>
+                                    </div>
+                                    <div class="stress-indicator">
+                                        <div class="stress-level">Calme</div>
+                                        <div class="stress-level">Équilibré</div>
+                                        <div class="stress-level">Tendu</div>
+                                    </div>
+                                </div>
+                                
+                                <div class="form-group full-width">
+                                    <label for="support-types">
+                                        <i class="fas fa-hands"></i> Quels types de soutien vous semblent les plus utiles ?
+                                    </label>
+                                    <div class="checkbox-group">
+                                        <div class="checkbox-option">
+                                            <input type="checkbox" id="coaching" name="support-types" value="coaching">
+                                            <label for="coaching"><i class="fas fa-user-friends"></i> Coaching individuel</label>
+                                        </div>
+                                        <div class="checkbox-option">
+                                            <input type="checkbox" id="ateliers" name="support-types" value="ateliers">
+                                            <label for="ateliers"><i class="fas fa-users"></i> Ateliers collectifs</label>
+                                        </div>
+                                        <div class="checkbox-option">
+                                            <input type="checkbox" id="sport" name="support-types" value="sport">
+                                            <label for="sport"><i class="fas fa-running"></i> Sport</label>
+                                        </div>
+                                        <div class="checkbox-option">
+                                            <input type="checkbox" id="soutien-moral" name="support-types" value="soutien-moral">
+                                            <label for="soutien-moral"><i class="fas fa-heart"></i> Soutien moral</label>
+                                        </div>
+                                    </div>
+                                </div>
+                                
+                                <div class="form-group">
+                                    <label for="safe-space">
+                                        <i class="fas fa-shield-alt"></i> Espace sécurisé ?
+                                    </label>
+                                    <div class="radio-group">
+                                        <div class="radio-option">
+                                            <input type="radio" id="espace-oui" name="safe-space" value="Oui">
+                                            <label for="espace-oui"><i class="fas fa-check-circle"></i> Oui</label>
+                                        </div>
+                                        <div class="radio-option">
+                                            <input type="radio" id="espace-non" name="safe-space" value="Non">
+                                            <label for="espace-non"><i class="fas fa-times-circle"></i> Non</label>
+                                        </div>
+                                    </div>
+                                </div>
+                                
+                                <div class="form-group">
+                                    <label for="confidentiality">
+                                        <i class="fas fa-lock"></i> Importance de la confidentialité ?
+                                    </label>
+                                    <div class="radio-group">
+                                        <div class="radio-option">
+                                            <input type="radio" id="conf-tres" name="confidentiality" value="Très importante">
+                                            <label for="conf-tres"><i class="fas fa-star"></i> Très importante</label>
+                                        </div>
+                                        <div class="radio-option">
+                                            <input type="radio" id="conf-moyenne" name="confidentiality" value="Moyenne">
+                                            <label for="conf-moyenne"><i class="fas fa-star-half-alt"></i> Moyenne</label>
+                                        </div>
+                                        <div class="radio-option">
+                                            <input type="radio" id="conf-peu" name="confidentiality" value="Peu importante">
+                                            <label for="conf-peu"><i class="far fa-star"></i> Peu importante</label>
+                                        </div>
+                                    </div>
+                                </div>
+                                
+                                <div class="form-group full-width">
+                                    <label for="program-goal">
+                                        <i class="fas fa-bullseye"></i> Que recherchez-vous dans un programme comme YAKAR ?
+                                    </label>
+                                    <div class="checkbox-group">
+                                        <div class="checkbox-option">
+                                            <input type="checkbox" id="soutien" name="program-goal" value="soutien-moral">
+                                            <label for="soutien"><i class="fas fa-heart"></i> Soutien moral</label>
+                                        </div>
+                                        <div class="checkbox-option">
+                                            <input type="checkbox" id="developpement" name="program-goal" value="developpement-personnel">
+                                            <label for="developpement"><i class="fas fa-chart-line"></i> Développement personnel</label>
+                                        </div>
+                                        <div class="checkbox-option">
+                                            <input type="checkbox" id="reseau" name="program-goal" value="reseau-social">
+                                            <label for="reseau"><i class="fas fa-network-wired"></i> Réseau social</label>
+                                        </div>
+                                        <div class="checkbox-option">
+                                            <input type="checkbox" id="autre-goal" name="program-goal" value="autre">
+                                            <label for="autre-goal"><i class="fas fa-ellipsis-h"></i> Autre</label>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                            
+                            <div class="confidentiality-notice">
+                                <i class="fas fa-lock"></i>
+                                <span>Toutes vos réponses sont strictement confidentielles et anonymes</span>
+                            </div>
+                            
+                            <div class="form-nav-buttons">
+                                <button type="button" class="btn btn-prev" onclick="prevPage(2)">
+                                    <i class="fas fa-arrow-left"></i>
+                                    <span>Précédent</span>
+                                </button>
+                                <button type="button" class="btn btn-next" onclick="nextPage(2)">
+                                    <span>Suivant</span>
+                                    <i class="fas fa-arrow-right"></i>
+                                </button>
+                            </div>
+                        </form>
+                    </div>
+                    
+                    <!-- PAGE 3 - Logistique et suggestions -->
+                    <div class="form-page" id="page3">
+                        <h2><i class="fas fa-cogs"></i> Logistique et suggestions</h2>
+                        
+                        <form id="form-page3">
+                            <div class="form-grid">
+                                <div class="form-group">
+                                    <label for="location">
+                                        <i class="fas fa-map-marker-alt"></i> Localité préférée
+                                    </label>
+                                    <select id="location" name="location">
+                                        <option value="" disabled selected>Sélectionnez une localité</option>
+                                        <option value="yoff">Yoff</option>
+                                        <option value="ouest-foire">Ouest-foire</option>
+                                        <option value="patte-doie">Patte d'oie</option>
+                                        <option value="mermoz">Mermoz</option>
+                                        <option value="hann-mariste">Hann mariste</option>
+                                        <option value="fann-residence">Fann résidence</option>
+                                        <option value="dakar-plateau">Dakar-Plateau</option>
+                                    </select>
+                                </div>
+                                
+                                <div class="form-group">
+                                    <label for="schedule">
+                                        <i class="fas fa-clock"></i> Horaires préférés
+                                    </label>
+                                    <div class="checkbox-group">
+                                        <div class="checkbox-option">
+                                            <input type="checkbox" id="matin" name="schedule" value="matin">
+                                            <label for="matin"><i class="fas fa-sun"></i> Matin</label>
+                                        </div>
+                                        <div class="checkbox-option">
+                                            <input type="checkbox" id="apres-midi" name="schedule" value="apres-midi">
+                                            <label for="apres-midi"><i class="fas fa-cloud-sun"></i> Après-midi</label>
+                                        </div>
+                                        <div class="checkbox-option">
+                                            <input type="checkbox" id="soiree" name="schedule" value="soiree">
+                                            <label for="soiree"><i class="fas fa-moon"></i> Soirée</label>
+                                        </div>
+                                    </div>
+                                </div>
+                                
+                                <div class="form-group">
+                                    <label for="mode">
+                                        <i class="fas fa-laptop-house"></i> Mode de participation
+                                    </label>
+                                    <div class="radio-group">
+                                        <div class="radio-option">
+                                            <input type="radio" id="presentiel" name="mode" value="Présentiel">
+                                            <label for="presentiel"><i class="fas fa-users"></i> Présentiel</label>
+                                        </div>
+                                        <div class="radio-option">
+                                            <input type="radio" id="en-ligne" name="mode" value="En ligne">
+                                            <label for="en-ligne"><i class="fas fa-desktop"></i> En ligne</label>
+                                        </div>
+                                        <div class="radio-option">
+                                            <input type="radio" id="les-deux" name="mode" value="Les deux">
+                                            <label for="les-deux"><i class="fas fa-blender-phone"></i> Les deux</label>
+                                        </div>
+                                    </div>
+                                </div>
+                                
+                                <div class="form-group">
+                                    <label for="willingness-to-pay">
+                                        <i class="fas fa-money-bill-wave"></i> Prête à payer ?
+                                    </label>
+                                    <div class="radio-group">
+                                        <div class="radio-option">
+                                            <input type="radio" id="payer-oui" name="willingness-to-pay" value="Oui">
+                                            <label for="payer-oui"><i class="fas fa-check-circle"></i> Oui</label>
+                                        </div>
+                                        <div class="radio-option">
+                                            <input type="radio" id="payer-non" name="willingness-to-pay" value="Non">
+                                            <label for="payer-non"><i class="fas fa-times-circle"></i> Non</label>
+                                        </div>
+                                    </div>
+                                </div>
+                                
+                                <div class="form-group budget-group" id="budget-group">
+                                    <label for="budget">
+                                        <i class="fas fa-coins"></i> Budget mensuel
+                                    </label>
+                                    <div class="radio-group">
+                                        <div class="radio-option">
+                                            <input type="radio" id="budget-10" name="budget" value="< 10.000 FCFA">
+                                            <label for="budget-10"><i class="fas fa-piggy-bank"></i> <span class="budget-amount">Moins de 10.000 FCFA</span></label>
+                                        </div>
+                                        <div class="radio-option">
+                                            <input type="radio" id="budget-10-25" name="budget" value="10.000 -25.000 FCFA">
+                                            <label for="budget-10-25"><i class="fas fa-wallet"></i> <span class="budget-amount">10.000 -25.000 FCFA</span></label>
+                                        </div>
+                                        <div class="radio-option">
+                                            <input type="radio" id="budget-25" name="budget" value="> 25.000 FCFA">
+                                            <label for="budget-25"><i class="fas fa-gem"></i> <span class="budget-amount">Plus de 25.000 FCFA</span></label>
+                                        </div>
+                                    </div>
+                                </div>
+                                
+                                <div class="form-group">
+                                    <label for="sports">
+                                        <i class="fas fa-running"></i> Activités sportives
+                                    </label>
+                                    <div class="checkbox-group">
+                                        <div class="checkbox-option">
+                                            <input type="checkbox" id="yoga" name="sports" value="yoga">
+                                            <label for="yoga"><i class="fas fa-spa"></i> Yoga</label>
+                                        </div>
+                                        <div class="checkbox-option">
+                                            <input type="checkbox" id="danse" name="sports" value="danse">
+                                            <label for="danse"><i class="fas fa-music"></i> Danse</label>
+                                        </div>
+                                        <div class="checkbox-option">
+                                            <input type="checkbox" id="marche" name="sports" value="marche">
+                                            <label for="marche"><i class="fas fa-walking"></i> Marche</label>
+                                        </div>
+                                        <div class="checkbox-option">
+                                            <input type="checkbox" id="fitness" name="sports" value="fitness-doux">
+                                            <label for="fitness"><i class="fas fa-heartbeat"></i> Fitness doux</label>
+                                        </div>
+                                    </div>
+                                </div>
+                                
+                                <div class="form-group">
+                                    <label for="program-duration">
+                                        <i class="fas fa-calendar-alt"></i> Durée idéale
+                                    </label>
+                                    <div class="radio-group">
+                                        <div class="radio-option">
+                                            <input type="radio" id="duree-1" name="program-duration" value="1 mois">
+                                            <label for="duree-1"><i class="far fa-calendar"></i> 1 mois</label>
+                                        </div>
+                                        <div class="radio-option">
+                                            <input type="radio" id="duree-3" name="program-duration" value="3 mois">
+                                            <label for="duree-3"><i class="fas fa-calendar"></i> 3 mois</label>
+                                        </div>
+                                        <div class="radio-option">
+                                            <input type="radio" id="duree-6" name="program-duration" value="6 mois">
+                                            <label for="duree-6"><i class="fas fa-calendar-check"></i> 6 mois</label>
+                                        </div>
+                                        <div class="radio-option">
+                                            <input type="radio" id="duree-plus" name="program-duration" value="Plus">
+                                            <label for="duree-plus"><i class="fas fa-infinity"></i> Plus</label>
+                                        </div>
+                                    </div>
+                                </div>
+                                
+                                <div class="form-group full-width">
+                                    <label for="info-channels">
+                                        <i class="fas fa-bullhorn"></i> Canaux d'information utilisés
+                                    </label>
+                                    <div class="checkbox-group">
+                                        <div class="checkbox-option">
+                                            <input type="checkbox" id="facebook" name="info-channels" value="facebook">
+                                            <label for="facebook"><i class="fab fa-facebook"></i> Facebook</label>
+                                        </div>
+                                        <div class="checkbox-option">
+                                            <input type="checkbox" id="instagram" name="info-channels" value="instagram">
+                                            <label for="instagram"><i class="fab fa-instagram"></i> Instagram</label>
+                                        </div>
+                                        <div class="checkbox-option">
+                                            <input type="checkbox" id="whatsapp" name="info-channels" value="whatsapp">
+                                            <label for="whatsapp"><i class="fab fa-whatsapp"></i> Whatsapp</label>
+                                        </div>
+                                        <div class="checkbox-option">
+                                            <input type="checkbox" id="radio" name="info-channels" value="radio">
+                                            <label for="radio"><i class="fas fa-broadcast-tower"></i> Radio</label>
+                                        </div>
+                                        <div class="checkbox-option">
+                                            <input type="checkbox" id="autre-channel" name="info-channels" value="autre">
+                                            <label for="autre-channel"><i class="fas fa-ellipsis-h"></i> Autre</label>
+                                        </div>
+                                    </div>
+                                </div>
+                                
+                                <div class="form-group full-width">
+                                    <label for="obstacles">
+                                        <i class="fas fa-exclamation-triangle"></i> Obstacles potentiels
+                                    </label>
+                                    <div class="checkbox-group">
+                                        <div class="checkbox-option">
+                                            <input type="checkbox" id="cout" name="obstacles" value="cout">
+                                            <label for="cout"><i class="fas fa-money-bill-wave"></i> Coût</label>
+                                        </div>
+                                        <div class="checkbox-option">
+                                            <input type="checkbox" id="distance" name="obstacles" value="distance">
+                                            <label for="distance"><i class="fas fa-road"></i> Distance</label>
+                                        </div>
+                                        <div class="checkbox-option">
+                                            <input type="checkbox" id="temps" name="obstacles" value="temps">
+                                            <label for="temps"><i class="fas fa-clock"></i> Temps</label>
+                                        </div>
+                                        <div class="checkbox-option">
+                                            <input type="checkbox" id="autre-obstacle" name="obstacles" value="autre">
+                                            <label for="autre-obstacle"><i class="fas fa-ellipsis-h"></i> Autre</label>
+                                        </div>
+                                    </div>
+                                </div>
+                                
+                                <div class="form-group">
+                                    <label for="intergenerational">
+                                        <i class="fas fa-users"></i> Cercles intergénérationnels ?
+                                    </label>
+                                    <div class="radio-group">
+                                        <div class="radio-option">
+                                            <input type="radio" id="intergen-oui" name="intergenerational" value="Oui">
+                                            <label for="intergen-oui"><i class="fas fa-check-circle"></i> Oui</label>
+                                        </div>
+                                        <div class="radio-option">
+                                            <input type="radio" id="intergen-non" name="intergenerational" value="Non">
+                                            <label for="intergen-non"><i class="fas fa-times-circle"></i> Non</label>
+                                        </div>
+                                    </div>
+                                </div>
+                                
+                                <div class="form-group full-width">
+                                    <label for="workshop-themes">
+                                        <i class="fas fa-lightbulb"></i> Thèmes d'ateliers souhaités
+                                    </label>
+                                    <textarea id="workshop-themes" name="workshop-themes" placeholder="Ex: Gestion du stress, Confiance en soi, Équilibre vie professionnelle/personnelle..."></textarea>
+                                </div>
+                                
+                                <div class="form-group full-width">
+                                    <label for="suggestions">
+                                        <i class="fas fa-comment-dots"></i> Suggestions d'amélioration
+                                    </label>
+                                    <textarea id="suggestions" name="suggestions" placeholder="Vos suggestions..."></textarea>
+                                </div>
+                            </div>
+                            
+                            <div class="confidentiality-notice">
+                                <i class="fas fa-lock"></i>
+                                <span>Toutes vos réponses sont strictement confidentielles et anonymes</span>
+                            </div>
+                            
+                            <div class="form-nav-buttons">
+                                <button type="button" class="btn btn-prev" onclick="prevPage(3)">
+                                    <i class="fas fa-arrow-left"></i>
+                                    <span>Précédent</span>
+                                </button>
+                                <button type="button" class="btn btn-submit" onclick="submitForm()">
+                                    <i class="fas fa-paper-plane"></i>
+                                    <span>Soumettre</span>
+                                </button>
+                            </div>
+                        </form>
+                    </div>
+                    
+                    <!-- Message de remerciement -->
+                    <div class="thank-you-message" id="thank-you-message">
+                        <i class="fas fa-check-circle"></i>
+                        <h2>Merci pour votre participation !</h2>
+                        <p>Vos réponses ont été enregistrées avec succès. Nous les utiliserons pour créer des programmes adaptés à vos besoins.</p>
+                        <p>L'équipe YÂKÂR FOUNDATION vous remercie pour votre contribution précieuse.</p>
+                    </div>
+
+                    <!-- Indicateur de chargement -->
+                    <div class="loading" id="loading">
+                        <div class="loading-spinner"></div>
+                        <p>Envoi en cours...</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+    
+    <!-- Formulaire caché pour Web3Forms -->
+    <form class="web3-form" id="web3form" action="https://api.web3forms.com/submit" method="POST">
+        <input type="hidden" name="access_key" value="604e84af-1246-476a-a26b-5e772144af90">
+        <input type="hidden" name="subject" value="Nouvelle inscription YÂKÂR FOUNDATION">
+        <input type="hidden" name="from_name" value="YÂKÂR FOUNDATION Formulaire">
+        <input type="checkbox" name="botcheck" id="" style="display: none;">
+        
+        <!-- Champs pour les données du formulaire -->
+        <input type="hidden" name="firstname" id="wf-firstname">
+        <input type="hidden" name="lastname" id="wf-lastname">
+        <input type="hidden" name="email" id="wf-email">
+        <input type="hidden" name="age" id="wf-age">
+        <input type="hidden" name="education" id="wf-education">
+        <input type="hidden" name="marital-status" id="wf-marital-status">
+        <input type="hidden" name="children" id="wf-children">
+        <input type="hidden" name="activity" id="wf-activity">
+        <input type="hidden" name="emotional-distress" id="wf-emotional-distress">
+        <input type="hidden" name="cause" id="wf-cause">
+        <input type="hidden" name="stress-level" id="wf-stress-level">
+        <input type="hidden" name="support-types" id="wf-support-types">
+        <input type="hidden" name="safe-space" id="wf-safe-space">
+        <input type="hidden" name="confidentiality" id="wf-confidentiality">
+        <input type="hidden" name="program-goal" id="wf-program-goal">
+        <input type="hidden" name="location" id="wf-location">
+        <input type="hidden" name="schedule" id="wf-schedule">
+        <input type="hidden" name="mode" id="wf-mode">
+        <input type="hidden" name="willingness-to-pay" id="wf-willingness-to-pay">
+        <input type="hidden" name="budget" id="wf-budget">
+        <input type="hidden" name="sports" id="wf-sports">
+        <input type="hidden" name="program-duration" id="wf-program-duration">
+        <input type="hidden" name="info-channels" id="wf-info-channels">
+        <input type="hidden" name="obstacles" id="wf-obstacles">
+        <input type="hidden" name="intergenerational" id="wf-intergenerational">
+        <input type="hidden" name="workshop-themes" id="wf-workshop-themes">
+        <input type="hidden" name="suggestions" id="wf-suggestions">
+    </form>
+
+    <script>
+        // Variables globales
+        let currentPage = 1;
+        const totalPages = 3;
+        
+        // Initialisation au chargement de la page
+        document.addEventListener('DOMContentLoaded', function() {
+            initFormInteractions();
+            
+            // S'assurer que les pages non actives sont cachées au chargement
+            document.querySelectorAll('.form-page').forEach(page => {
+                if (!page.classList.contains('active')) {
+                    page.style.display = 'none';
+                }
+            });
+        });
+        
+        // Fonction pour démarrer le questionnaire
+        function startQuestionnaire() {
+            // Récupération des valeurs du formulaire
+            const firstname = document.getElementById('firstname').value;
+            const lastname = document.getElementById('lastname').value;
+            const email = document.getElementById('email').value;
+            
+            // Validation basique
+            if (!firstname || !lastname || !email) {
+                alert('Veuillez remplir tous les champs obligatoires.');
+                return;
+            }
+            
+            // Validation d'email simple
+            if (!validateEmail(email)) {
+                alert('Veuillez saisir une adresse email valide.');
+                return;
+            }
+            
+            // Stockage des informations
+            sessionStorage.setItem('userFirstname', firstname);
+            sessionStorage.setItem('userLastname', lastname);
+            sessionStorage.setItem('userEmail', email);
+            
+            // Masquer la page d'accueil et afficher le formulaire
+            document.getElementById('home-section').style.display = 'none';
+            document.getElementById('form-section').style.display = 'block';
+            
+            // Initialiser le formulaire
+            updateProgressBar();
+        }
+        
+        // Fonction pour valider l'email
+        function validateEmail(email) {
+            const re = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+            return re.test(email);
+        }
+        
+        // Fonction pour passer à la page suivante du formulaire
+        function nextPage(pageNum) {
+            // Validation des données de la page actuelle
+            if (!validatePage(pageNum)) {
+                alert('Veuillez remplir les champs obligatoires (*)');
+                return;
+            }
+            
+            // Stocker les données de la page actuelle
+            savePageData(pageNum);
+            
+            // Masquer la page actuelle
+            document.getElementById(`page${pageNum}`).classList.remove('active');
+            document.getElementById(`page${pageNum}`).style.display = 'none';
+            
+            // Afficher la page suivante
+            currentPage = pageNum + 1;
+            document.getElementById(`page${currentPage}`).classList.add('active');
+            document.getElementById(`page${currentPage}`).style.display = 'block';
+            
+            // Mettre à jour la barre de progression
+            updateProgressBar();
+        }
+        
+        // Fonction pour revenir à la page précédente du formulaire
+        function prevPage(pageNum) {
+            // Masquer la page actuelle
+            document.getElementById(`page${pageNum}`).classList.remove('active');
+            document.getElementById(`page${pageNum}`).style.display = 'none';
+            
+            // Afficher la page précédente
+            currentPage = pageNum - 1;
+            document.getElementById(`page${currentPage}`).classList.add('active');
+            document.getElementById(`page${currentPage}`).style.display = 'block';
+            
+            // Mettre à jour la barre de progression
+            updateProgressBar();
+        }
+        
+        // Fonction pour mettre à jour la barre de progression
+        function updateProgressBar() {
+            // Mettre à jour les étapes
+            for (let i = 1; i <= totalPages; i++) {
+                const step = document.getElementById(`step${i}`);
+                if (i < currentPage) {
+                    step.classList.remove('active');
+                    step.classList.add('completed');
+                } else if (i === currentPage) {
+                    step.classList.add('active');
+                    step.classList.remove('completed');
+                } else {
+                    step.classList.remove('active', 'completed');
+                }
+            }
+            
+            // Mettre à jour la barre de progression
+            const progressBar = document.querySelector('.progress-bar');
+            const progress = (currentPage - 1) * 33.33;
+            progressBar.style.setProperty('--progress-width', `${progress}%`);
+        }
+        
+        // Fonction pour valider les données de la page
+        function validatePage(pageNum) {
+            if (pageNum === 1) {
+                const age = document.getElementById('age').value;
+                const maritalStatus = document.querySelector('input[name="marital-status"]:checked');
+                
+                if (!age || !maritalStatus) {
+                    return false;
+                }
+            }
+            // Validation pour la page 3
+            if (pageNum === 3) {
+                const location = document.getElementById('location').value;
+                const mode = document.querySelector('input[name="mode"]:checked');
+                
+                if (!location || !mode) {
+                    return false;
+                }
+            }
+            return true;
+        }
+        
+        // Fonction pour sauvegarder les données de la page
+        function savePageData(pageNum) {
+            const form = document.getElementById(`form-page${pageNum}`);
+            const formData = new FormData(form);
+            
+            for (let [key, value] of formData.entries()) {
+                sessionStorage.setItem(key, value);
+            }
+            
+            // Sauvegarder les cases à cocher
+            const checkboxes = form.querySelectorAll('input[type="checkbox"]');
+            checkboxes.forEach(checkbox => {
+                const name = checkbox.name;
+                if (checkbox.checked) {
+                    const existing = sessionStorage.getItem(name) ? sessionStorage.getItem(name).split(',') : [];
+                    if (!existing.includes(checkbox.value)) {
+                        existing.push(checkbox.value);
+                        sessionStorage.setItem(name, existing.join(','));
+                    }
+                }
+            });
+        }
+        
+        // Fonction pour initialiser les interactions du formulaire
+        function initFormInteractions() {
+            // Afficher/masquer la question sur la cause en fonction de la réponse sur la détresse
+            document.querySelectorAll('input[name="emotional-distress"]').forEach(radio => {
+                radio.addEventListener('change', function() {
+                    const causeGroup = document.getElementById('cause-group');
+                    if (this.value === 'OUI') {
+                        causeGroup.style.display = 'block';
+                    } else {
+                        causeGroup.style.display = 'none';
+                    }
+                });
+            });
+            
+            // Mise à jour des indicateurs de stress
+            document.querySelectorAll('input[name="stress-level"]').forEach(radio => {
+                radio.addEventListener('change', function() {
+                    const stressLevels = document.querySelectorAll('.stress-level');
+                    stressLevels.forEach(level => level.classList.remove('active'));
+                    
+                    if (this.value === 'Faible') {
+                        stressLevels[0].classList.add('active');
+                    } else if (this.value === 'Moyen') {
+                        stressLevels[1].classList.add('active');
+                    } else if (this.value === 'Élevé') {
+                        stressLevels[2].classList.add('active');
+                    }
+                });
+            });
+            
+            // Afficher/masquer la question sur le budget en fonction de la réponse sur le paiement
+            document.querySelectorAll('input[name="willingness-to-pay"]').forEach(radio => {
+                radio.addEventListener('change', function() {
+                    const budgetGroup = document.getElementById('budget-group');
+                    if (this.value === 'Oui') {
+                        budgetGroup.style.display = 'block';
+                    } else {
+                        budgetGroup.style.display = 'none';
+                    }
+                });
+            });
+        }
+        
+        // Fonction pour préparer les données pour Web3Forms
+        function prepareWeb3FormData() {
+            // Récupérer toutes les données du sessionStorage
+            const allData = {};
+            for (let i = 0; i < sessionStorage.length; i++) {
+                const key = sessionStorage.key(i);
+                allData[key] = sessionStorage.getItem(key);
+            }
+            
+            console.log("Données préparées:", allData);
+            
+            // Remplir les champs cachés du formulaire Web3Forms
+            document.getElementById('wf-firstname').value = allData.userFirstname || '';
+            document.getElementById('wf-lastname').value = allData.userLastname || '';
+            document.getElementById('wf-email').value = allData.userEmail || '';
+            document.getElementById('wf-age').value = allData.age || '';
+            document.getElementById('wf-education').value = allData.education || '';
+            document.getElementById('wf-marital-status').value = allData['marital-status'] || '';
+            document.getElementById('wf-children').value = allData.children || '';
+            document.getElementById('wf-activity').value = allData.activity || '';
+            document.getElementById('wf-emotional-distress').value = allData['emotional-distress'] || '';
+            document.getElementById('wf-cause').value = allData.cause || '';
+            document.getElementById('wf-stress-level').value = allData['stress-level'] || '';
+            document.getElementById('wf-support-types').value = allData['support-types'] || '';
+            document.getElementById('wf-safe-space').value = allData['safe-space'] || '';
+            document.getElementById('wf-confidentiality').value = allData.confidentiality || '';
+            document.getElementById('wf-program-goal').value = allData['program-goal'] || '';
+            document.getElementById('wf-location').value = allData.location || '';
+            document.getElementById('wf-schedule').value = allData.schedule || '';
+            document.getElementById('wf-mode').value = allData.mode || '';
+            document.getElementById('wf-willingness-to-pay').value = allData['willingness-to-pay'] || '';
+            document.getElementById('wf-budget').value = allData.budget || '';
+            document.getElementById('wf-sports').value = allData.sports || '';
+            document.getElementById('wf-program-duration').value = allData['program-duration'] || '';
+            document.getElementById('wf-info-channels').value = allData['info-channels'] || '';
+            document.getElementById('wf-obstacles').value = allData.obstacles || '';
+            document.getElementById('wf-intergenerational').value = allData.intergenerational || '';
+            document.getElementById('wf-workshop-themes').value = allData['workshop-themes'] || '';
+            document.getElementById('wf-suggestions').value = allData.suggestions || '';
+        }
+        
+        // Fonction pour soumettre le formulaire via Web3Forms
+        function submitForm() {
+            // Stocker les données de la page 3
+            savePageData(3);
+            
+            // Validation finale
+            if (!validatePage(3)) {
+                alert('Veuillez remplir les champs obligatoires de cette page');
+                return;
+            }
+            
+            // Préparer les données pour Web3Forms
+            prepareWeb3FormData();
+            
+            // Afficher l'indicateur de chargement
+            document.getElementById('page3').style.display = 'none';
+            document.getElementById('loading').style.display = 'block';
+            
+            // Soumettre le formulaire Web3Forms
+            const form = document.getElementById('web3form');
+            const formData = new FormData(form);
+            
+            console.log("Envoi des données à Web3Forms...");
+            
+            fetch(form.action, {
+                method: 'POST',
+                body: formData
+            })
+            .then(response => response.json())
+            .then(data => {
+                console.log("Réponse de Web3Forms:", data);
+                document.getElementById('loading').style.display = 'none';
+                
+                if (data.success) {
+                    // Succès
+                    document.getElementById('thank-you-message').style.display = 'block';
+                    // Vider le sessionStorage
+                    sessionStorage.clear();
+                } else {
+                    throw new Error(data.message || 'Erreur lors de l\'envoi');
+                }
+            })
+            .catch(error => {
+                console.error('Erreur:', error);
+                document.getElementById('loading').style.display = 'none';
+                
+                // Afficher un message d'erreur
+                const errorMessage = document.createElement('div');
+                errorMessage.className = 'result-message error';
+                errorMessage.innerHTML = '<i class="fas fa-exclamation-triangle"></i> Une erreur est survenue lors de l\'envoi. Veuillez réessayer. Erreur: ' + error.message;
+                document.querySelector('.card-body').appendChild(errorMessage);
+                
+                // Réafficher le formulaire
+                document.getElementById('page3').style.display = 'block';
+            });
+        }
+    </script>
+</body>
+</html>
